@@ -2,6 +2,7 @@
 
 import random
 
+from collections import Counter
 
 def print_matrix(matrix):
     if not matrix:
@@ -42,14 +43,16 @@ def input_size():
         return None, None
 
 def func_5(matrix):
-    """Вывести на экран элементы массива, кратные 5, и их индексы."""
+    """Вывести элементы массива, кратные 5, и их индексы."""
     print("Элементы, кратные 5:")
     found = False
-    for i in range(len(matrix)):
-        for j in range(len(matrix[i])):
-            if matrix[i][j] % 5 == 0:
-                print(f"  [{i}][{j}] = {matrix[i][j]}")
+
+    for i, row in enumerate(matrix):
+        for j, value in enumerate(row):
+            if value % 5 == 0:
+                print(f"  [{i}][{j}] = {value}")
                 found = True
+
     if not found:
         print("  Таких элементов нет.")
 
@@ -77,16 +80,14 @@ def func_24(matrix):
 
 def func_28(matrix):
     """Найти все неповторяющиеся элементы двумерного массива."""
-    flat_list = [item for sublist in matrix for item in sublist]
-    counts = {}
-    for x in flat_list:
-        counts[x] = counts.get(x, 0) + 1
+    counts = Counter(value for row in matrix for value in row)
 
-    uniques = [x for x, count in counts.items() if count == 1]
+    uniques = [value for value, count in counts.items() if count == 1]
+
     print(f"Неповторяющиеся элементы: {uniques}")
+
     if not uniques:
         print("Таких элементов нет.")
-
 
 def func_32(matrix):
     """Удалить строку и столбец, на пересечении которых расположен минимальный элемент."""
