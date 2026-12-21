@@ -11,3 +11,5 @@
 - Удаление строки и столбца с минимальным элементом
 ## Требования:
 - Python 3.8 и выше
+
+como ultimo esta es una prueba para ver si podemos editar esto bien
